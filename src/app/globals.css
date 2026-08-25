@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Palette rooted in Panjalu: lake teal + harvest marigold on paper white */
+    --background: 160 24% 98%;
+    --foreground: 176 30% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 176 30% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 176 30% 10%;
+
+    --primary: 174 72% 23%; /* deep lake teal */
+    --primary-foreground: 160 40% 97%;
+
+    --accent: 40 90% 52%; /* harvest marigold */
+    --accent-foreground: 30 55% 14%;
+
+    --muted: 160 18% 94%;
+    --muted-foreground: 175 10% 38%;
+
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 52% 32%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 34 88% 40%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 160 16% 88%;
+    --input: 160 16% 84%;
+    --ring: 174 72% 30%;
+
+    --radius: 0.85rem;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display), var(--font-sans), sans-serif;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: hsl(var(--accent) / 0.35);
+  }
+
+  /* Visible keyboard focus everywhere */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: calc(var(--radius) - 4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  /* Marigold eyebrow label used above section titles */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-6 bg-accent;
+  }
+}

@@ -1,0 +1,13 @@
+# Normalise line endings: store as LF in the repo (built & deployed on Linux),
+# avoids CRLF/LF noise when committing from Windows.
+* text=auto eol=lf
+
+# Binary assets — never touch.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
