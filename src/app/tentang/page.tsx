@@ -1,16 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import {
-  Store,
-  MessageCircle,
-  Wallet,
-  MapPin,
-  Compass,
-  MousePointerClick,
-  ShoppingBag,
-  Users,
-  ArrowRight,
-} from "lucide-react";
+import { Award, Target, ListChecks, CheckCircle2, Rocket, ShoppingBag, Store } from "lucide-react";
 import { Contour } from "@/components/contour";
 import { buttonVariants } from "@/components/ui/button";
 import { getPublicStats } from "@/lib/queries";
@@ -18,41 +8,43 @@ import { getPublicStats } from "@/lib/queries";
 export const metadata: Metadata = {
   title: "Tentang Kami",
   description:
-    "UMKM Panjalu adalah katalog digital produk UMKM lokal dengan model display-to-WhatsApp — gratis, tanpa komisi, dan mudah diakses lewat ponsel.",
+    "UMKM Panjalu adalah etalase digital yang lahir dari program Pengabdian kepada Masyarakat berpendanaan Hibah BIMA untuk memperkuat daya saing UMKM snack lokal Desa Ciomas, Ciamis.",
   alternates: { canonical: "/tentang" },
 };
 
-const VALUES = [
-  {
-    icon: Wallet,
-    title: "Gratis & tanpa komisi",
-    body: "Tidak ada biaya pendaftaran maupun potongan penjualan. Platform ini murni untuk membantu UMKM tumbuh.",
-  },
-  {
-    icon: MessageCircle,
-    title: "Pesan langsung via WhatsApp",
-    body: "Tidak ada checkout rumit. Pembeli menemukan produk, lalu chat penjual di WhatsApp — sesuai kebiasaan transaksi UMKM.",
-  },
-  {
-    icon: Store,
-    title: "Kelola sendiri",
-    body: "Penjual menambah dan memperbarui produknya kapan saja lewat dashboard yang sederhana, tanpa perlu keahlian teknis.",
-  },
-  {
-    icon: MapPin,
-    title: "Terbuka untuk semua",
-    body: "Berpusat di Panjalu, tetapi UMKM dari luar wilayah pun boleh bergabung dan mendaftar sebagai penjual.",
-  },
+const PROGRAM = {
+  judul:
+    "Penguatan Daya Saing Paguyuban UMKM Snack Lokal di Desa Ciomas, Ciamis melalui Peningkatan Mutu, Sertifikasi Halal, PIRT, dan Pemasaran Digital",
+  skema: "Pemberdayaan Berbasis Masyarakat",
+  program: "Pemberdayaan Kemitraan Masyarakat",
+  pendanaan: "Hibah BIMA",
+};
+
+const METODE = [
+  "Focus Group Discussion (FGD) untuk mengidentifikasi titik kritis penurunan mutu produk.",
+  "Sosialisasi & bimbingan teknis: keamanan pangan, SOP produksi, sertifikasi Halal & PIRT, serta pemasaran digital.",
+  "Pendampingan penyusunan dan implementasi SOP produksi.",
+  "Pengadaan & pemanfaatan teknologi tepat guna (spinner minyak, food slicer, dan peralatan penunjang).",
+  "Pendampingan kemasan baru dan konten promosi digital melalui media sosial serta Google My Business.",
 ];
 
-const STEPS = [
-  { icon: Compass, title: "Jelajahi", body: "Cari lewat kategori atau kotak pencarian." },
-  { icon: MousePointerClick, title: "Pilih produk", body: "Lihat foto, harga, dan info toko di halaman detail." },
-  { icon: MessageCircle, title: "Chat WhatsApp", body: "Pesan otomatis terisi — lanjut nego langsung ke penjual." },
+const LUARAN = [
+  "Diperolehnya sertifikat Halal dan PIRT.",
+  "SOP produksi tersusun dan terimplementasi.",
+  "Peningkatan mutu dan konsistensi produk.",
+  "Kemasan lebih menarik dan sesuai regulasi.",
+  "Kapasitas dan jangkauan pemasaran digital meningkat.",
+];
+
+const SUPPORTERS = [
+  { src: "https://lppm.usm.ac.id/wp-content/uploads/2025/10/Primary_Horizontal-Logo-1024x302.png", alt: "Kampus Berdampak" },
+  { src: "https://peternakan.unhas.ac.id/wp-content/uploads/2024/06/bima.png", alt: "BIMA" },
+  { src: "https://upload.wikimedia.org/wikipedia/commons/3/3b/Logo_Universitas_BTH_Hitam.png", alt: "Universitas BTH" },
+  { src: "https://www.freepnglogos.com/uploads/tut-wuri-handayani-png-logo/vector-wuri-handayani-warna-0.png", alt: "Tut Wuri Handayani" },
 ];
 
 export default async function TentangPage() {
-  const { productCount, sellerCount, categoryCount } = await getPublicStats();
+  const { productCount, sellerCount } = await getPublicStats();
 
   return (
     <>
@@ -62,119 +54,145 @@ export default async function TentangPage() {
         <div className="container relative max-w-3xl py-16 sm:py-20">
           <p className="eyebrow">Tentang Kami</p>
           <h1 className="mt-4 text-4xl font-extrabold leading-[1.1] text-foreground sm:text-5xl">
-            Etalase digital untuk UMKM Panjalu
+            Tentang UMKM Panjalu
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            UMKM Panjalu adalah katalog produk yang menampilkan usaha mikro, kecil, dan menengah dari wilayah
-            Panjalu dan sekitarnya dalam satu identitas kolektif — mudah ditemukan, mudah dihubungi.
+            UMKM Panjalu adalah etalase digital yang lahir dari program{" "}
+            <strong className="text-foreground">Pengabdian kepada Masyarakat</strong> dan didanai{" "}
+            <strong className="text-foreground">Hibah BIMA</strong> — untuk memperkuat daya saing UMKM
+            snack lokal di Desa Ciomas, Ciamis.
           </p>
+          <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent/15 px-3.5 py-1.5 text-sm font-semibold text-accent-foreground">
+            <Award className="h-4 w-4" /> Didanai oleh Hibah BIMA
+          </span>
         </div>
       </section>
 
-      {/* What it is */}
+      {/* Program info */}
       <section className="container max-w-3xl py-14">
-        <p className="eyebrow">Apa itu UMKM Panjalu?</p>
+        <p className="eyebrow">Informasi Program</p>
+        <div className="mt-4 overflow-hidden rounded-xl border border-border bg-card shadow-card">
+          <dl className="divide-y divide-border">
+            <InfoRow label="Judul" value={PROGRAM.judul} />
+            <InfoRow label="Skema" value={PROGRAM.skema} />
+            <InfoRow label="Program" value={PROGRAM.program} />
+            <InfoRow label="Pendanaan" value={PROGRAM.pendanaan} />
+          </dl>
+        </div>
+      </section>
+
+      {/* Latar belakang */}
+      <section className="container max-w-3xl">
+        <p className="eyebrow">Latar Belakang</p>
         <div className="mt-4 space-y-4 text-lg leading-relaxed text-foreground/90">
           <p>
-            Produk UMKM sering tersebar di status WhatsApp, story Instagram, dan grup Facebook, sehingga sulit
-            ditemukan calon pembeli. UMKM Panjalu hadir sebagai <strong>katalog terpusat</strong> yang
-            mengumpulkan produk-produk itu di satu tempat yang rapi dan bisa dicari.
+            UMKM pangan merupakan sektor strategis dalam mendukung perekonomian daerah dan peningkatan
+            kesejahteraan masyarakat. Kabupaten Ciamis memiliki potensi besar pada UMKM snack lokal berbasis
+            bahan pangan lokal seperti singkong, pisang, ubi, dan hanjeli.
           </p>
           <p>
-            Ini <strong>bukan marketplace transaksional</strong> — tidak ada keranjang, checkout, atau pembayaran
-            online. Setiap produk yang diminati akan langsung meneruskan pembeli ke{" "}
-            <strong>WhatsApp penjual</strong> untuk negosiasi dan transaksi, persis seperti kebiasaan berjualan UMKM
-            selama ini.
+            Paguyuban UMKM Snack Lokal Desa Ciomas — yang beranggotakan tiga UMKM aktif — menghadapi sejumlah
+            kendala: mutu dan efisiensi produksi belum optimal, belum memiliki legalitas berupa sertifikat
+            Halal dan PIRT, kemasan masih sederhana, serta rendahnya pemanfaatan pemasaran digital. Akibatnya,
+            jangkauan pasar terbatas, daya saing produk rendah, dan omzet penjualan stagnan.
           </p>
         </div>
       </section>
 
-      {/* Live stats */}
-      {(productCount > 0 || sellerCount > 0) && (
-        <section className="border-y border-border bg-primary text-primary-foreground">
-          <div className="container grid grid-cols-3 gap-6 py-10 text-center">
-            <Stat value={sellerCount} label="UMKM terdaftar" icon={Store} />
-            <Stat value={productCount} label="Produk tayang" icon={ShoppingBag} />
-            <Stat value={categoryCount} label="Kategori" icon={Compass} />
+      {/* Tujuan */}
+      <section className="container max-w-3xl py-10">
+        <div className="rounded-xl border border-primary/20 bg-primary/5 p-6">
+          <div className="flex items-center gap-2 text-primary">
+            <Target className="h-5 w-5" />
+            <h2 className="text-lg font-bold">Tujuan Program</h2>
           </div>
-        </section>
-      )}
-
-      {/* Values */}
-      <section className="container py-16">
-        <div className="max-w-2xl">
-          <p className="eyebrow">Yang kami perjuangkan</p>
-          <h2 className="mt-3 text-3xl font-extrabold text-foreground">Sederhana, murah, dan berpihak pada UMKM</h2>
+          <p className="mt-2 leading-relaxed text-foreground/90">
+            Meningkatkan daya saing Paguyuban UMKM Snack Lokal Desa Ciomas melalui penguatan mutu produksi,
+            pendampingan sertifikasi Halal dan PIRT, serta pengembangan pemasaran digital yang terintegrasi.
+          </p>
         </div>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          {VALUES.map((v) => (
-            <div key={v.title} className="flex gap-4 rounded-xl border border-border bg-card p-5 shadow-card">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
-                <v.icon className="h-5 w-5" />
-              </span>
-              <div>
-                <h3 className="font-bold text-foreground">{v.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{v.body}</p>
-              </div>
+      </section>
+
+      {/* Metode & Luaran */}
+      <section className="container max-w-3xl">
+        <div className="grid gap-6 sm:grid-cols-2">
+          <ListCard icon={ListChecks} title="Metode Pelaksanaan" items={METODE} />
+          <ListCard icon={CheckCircle2} title="Target Luaran" items={LUARAN} />
+        </div>
+      </section>
+
+      {/* Dampak */}
+      <section className="container max-w-3xl py-12">
+        <p className="eyebrow">Dampak yang Diharapkan</p>
+        <div className="mt-4 space-y-4 text-lg leading-relaxed text-foreground/90">
+          <p>
+            Program ini diharapkan mampu meningkatkan omzet UMKM, memperluas akses pasar, serta mendorong
+            kemandirian dan keberlanjutan usaha.
+          </p>
+          <p>
+            Kegiatan ini juga mendukung pencapaian <strong className="text-foreground">SDGs</strong>,{" "}
+            <strong className="text-foreground">IKU</strong> perguruan tinggi,{" "}
+            <strong className="text-foreground">Asta Cita</strong>, serta{" "}
+            <strong className="text-foreground">Rencana Induk Riset Nasional</strong> melalui pemberdayaan
+            UMKM pangan berbasis inovasi dan kebutuhan.
+          </p>
+        </div>
+      </section>
+
+      {/* Peran situs + capaian */}
+      <section className="border-y border-border bg-muted/50">
+        <div className="container max-w-3xl py-12">
+          <div className="flex items-center gap-2 text-primary">
+            <Rocket className="h-5 w-5" />
+            <h2 className="text-lg font-bold">Peran situs ini</h2>
+          </div>
+          <p className="mt-2 leading-relaxed text-foreground/90">
+            Situs <strong className="text-foreground">UMKM Panjalu</strong> merupakan salah satu luaran{" "}
+            <em>pemasaran digital</em> dari program ini: etalase daring yang mempertemukan produk UMKM dengan
+            pembeli, lalu meneruskan pemesanan langsung ke WhatsApp penjual.
+          </p>
+          {(productCount > 0 || sellerCount > 0) && (
+            <div className="mt-6 grid max-w-md grid-cols-2 gap-4">
+              <MiniStat value={sellerCount} label="UMKM terdaftar" icon={Store} />
+              <MiniStat value={productCount} label="Produk tayang" icon={ShoppingBag} />
             </div>
+          )}
+        </div>
+      </section>
+
+      {/* Supporters */}
+      <section className="container py-14">
+        <p className="text-center text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+          Didukung oleh
+        </p>
+        <div className="mx-auto mt-8 flex max-w-4xl flex-wrap items-center justify-center gap-x-10 gap-y-8">
+          {SUPPORTERS.map((s) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={s.alt}
+              src={s.src}
+              alt={s.alt}
+              title={s.alt}
+              loading="lazy"
+              className="h-14 w-auto object-contain sm:h-16"
+            />
           ))}
         </div>
       </section>
 
-      {/* How it works */}
-      <section className="border-t border-border bg-muted/50">
-        <div className="container py-16">
-          <div className="max-w-2xl">
-            <p className="eyebrow">Cara kerjanya</p>
-            <h2 className="mt-3 text-3xl font-extrabold text-foreground">Dari lihat produk ke chat penjual</h2>
+      {/* CTA */}
+      <section className="container pb-16">
+        <div className="flex flex-col items-center gap-4 rounded-2xl border border-border bg-card p-8 text-center shadow-card sm:flex-row sm:justify-between sm:text-left">
+          <div>
+            <h2 className="text-xl font-bold text-foreground">Dukung UMKM lokal</h2>
+            <p className="mt-1 text-muted-foreground">Jelajahi produknya, atau daftarkan usahamu — gratis.</p>
           </div>
-          <ol className="mt-8 grid gap-6 sm:grid-cols-3">
-            {STEPS.map((s, i) => (
-              <li key={s.title} className="relative rounded-xl border border-border bg-card p-6 shadow-card">
-                <span className="absolute right-5 top-5 font-display text-3xl font-extrabold text-primary/15">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="grid h-11 w-11 place-items-center rounded-lg bg-primary/10 text-primary">
-                  <s.icon className="h-5 w-5" />
-                </span>
-                <h3 className="mt-4 font-bold text-foreground">{s.title}</h3>
-                <p className="mt-1.5 text-sm text-muted-foreground">{s.body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Audience + CTA */}
-      <section className="container py-16">
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="flex flex-col rounded-2xl border border-border bg-card p-7 shadow-card">
-            <span className="grid h-11 w-11 place-items-center rounded-lg bg-accent/15 text-accent-foreground">
-              <Users className="h-5 w-5" />
-            </span>
-            <h3 className="mt-4 text-xl font-bold text-foreground">Untuk pembeli</h3>
-            <p className="mt-2 flex-1 text-muted-foreground">
-              Temukan produk lokal terbaik tanpa perlu akun. Cukup jelajah, pilih, dan hubungi penjualnya langsung.
-            </p>
-            <Link href="/produk" className={buttonVariants({ variant: "outline", className: "mt-5 self-start" })}>
-              Jelajahi produk <ArrowRight className="h-4 w-4" />
+          <div className="flex shrink-0 gap-3">
+            <Link href="/produk" className={buttonVariants({ variant: "outline" })}>
+              Lihat produk
             </Link>
-          </div>
-          <div className="relative flex flex-col overflow-hidden rounded-2xl bg-primary p-7 text-primary-foreground">
-            <Contour className="pointer-events-none absolute -right-10 -top-12 h-[150%] w-80 text-primary-foreground/[0.08]" />
-            <span className="relative grid h-11 w-11 place-items-center rounded-lg bg-white/15">
-              <Store className="h-5 w-5" />
-            </span>
-            <h3 className="relative mt-4 text-xl font-bold">Untuk penjual</h3>
-            <p className="relative mt-2 flex-1 text-primary-foreground/80">
-              Punya usaha? Tampilkan produkmu ke lebih banyak pembeli dan terima pesanan langsung di WhatsApp —
-              gratis, tanpa komisi.
-            </p>
-            <Link
-              href="/cara-bergabung"
-              className={buttonVariants({ variant: "accent", className: "relative mt-5 self-start" })}
-            >
-              Cara bergabung <ArrowRight className="h-4 w-4" />
+            <Link href="/daftar-penjual" className={buttonVariants()}>
+              Daftar penjual
             </Link>
           </div>
         </div>
@@ -183,7 +201,43 @@ export default async function TentangPage() {
   );
 }
 
-function Stat({
+function InfoRow({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="grid gap-1 p-5 sm:grid-cols-[130px_1fr] sm:gap-4">
+      <dt className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{label}</dt>
+      <dd className="leading-relaxed text-foreground">{value}</dd>
+    </div>
+  );
+}
+
+function ListCard({
+  icon: Icon,
+  title,
+  items,
+}: {
+  icon: React.ComponentType<{ className?: string }>;
+  title: string;
+  items: string[];
+}) {
+  return (
+    <div className="rounded-xl border border-border bg-card p-6 shadow-card">
+      <div className="flex items-center gap-2 text-primary">
+        <Icon className="h-5 w-5" />
+        <h2 className="text-base font-bold text-foreground">{title}</h2>
+      </div>
+      <ul className="mt-4 space-y-2.5">
+        {items.map((it) => (
+          <li key={it} className="flex gap-2.5 text-sm leading-relaxed text-foreground/90">
+            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+            {it}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function MiniStat({
   value,
   label,
   icon: Icon,
@@ -193,12 +247,12 @@ function Stat({
   icon: React.ComponentType<{ className?: string }>;
 }) {
   return (
-    <div className="flex flex-col items-center">
-      <Icon className="h-5 w-5 text-primary-foreground/70" />
-      <span className="mt-2 font-display text-3xl font-extrabold sm:text-4xl">
+    <div className="rounded-xl border border-border bg-card p-4 shadow-card">
+      <Icon className="h-4 w-4 text-muted-foreground" />
+      <p className="mt-1.5 font-display text-2xl font-extrabold text-foreground">
         {value.toLocaleString("id-ID")}
-      </span>
-      <span className="mt-1 text-sm text-primary-foreground/70">{label}</span>
+      </p>
+      <p className="text-xs text-muted-foreground">{label}</p>
     </div>
   );
 }
