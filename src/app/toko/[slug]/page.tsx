@@ -7,7 +7,7 @@ import { WhatsAppButton } from "@/components/whatsapp-button";
 import { EmptyState } from "@/components/empty-state";
 import { buildWaLink, storagePublicUrl } from "@/lib/utils";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export async function generateMetadata({
   params,

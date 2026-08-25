@@ -16,7 +16,21 @@ const display = Bricolage_Grotesque({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+/** Resolve a valid absolute site URL, tolerating missing/blank/protocol-less env. */
+function resolveSiteUrl(): string {
+  let raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (raw) {
+    if (!/^https?:\/\//i.test(raw)) raw = `https://${raw}`;
+    try {
+      return new URL(raw).origin;
+    } catch {
+      /* fall through to default */
+    }
+  }
+  return "http://localhost:3000";
+}
+
+const siteUrl = resolveSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

@@ -15,7 +15,7 @@ import {
   storagePublicUrl,
 } from "@/lib/utils";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 const DEFAULT_TPL =
   "Halo {nama_toko}, saya tertarik dengan produk *{nama_produk}* ({harga}) yang saya lihat di umkmpanjalu.web.id. Apakah masih tersedia?";
 
