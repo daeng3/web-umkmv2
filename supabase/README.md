@@ -29,12 +29,16 @@ psql "$DATABASE_URL" -f migrations/0005_seed.sql
 
 ## Bootstrap Super Admin
 
-Tidak ada pendaftaran admin dari UI (disengaja). Setelah orang tersebut membuat akun biasa:
+Tidak ada pendaftaran admin dari UI (disengaja). Setelah orang tersebut membuat akun biasa, trigger `guard_profile_role()` memblokir perubahan `role` untuk non-admin — dan SQL Editor tidak punya sesi login. Jadi matikan trigger-nya sesaat untuk promosi satu kali ini:
 
 ```sql
+alter table public.profiles disable trigger trg_guard_profile_role;
+
 update public.profiles
 set role = 'super_admin'
 where id = (select id from auth.users where email = 'admin@umkmpanjalu.web.id');
+
+alter table public.profiles enable trigger trg_guard_profile_role;
 ```
 
 ## Model keamanan (ringkas)

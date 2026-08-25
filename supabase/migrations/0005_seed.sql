@@ -41,11 +41,17 @@ on conflict (key) do nothing;
 -- BOOTSTRAP THE FIRST SUPER ADMIN (run manually AFTER the person has signed up)
 -- -----------------------------------------------------------------------------
 -- 1. Create the account normally via the app (or Supabase Auth dashboard).
--- 2. Then run, replacing the email:
+-- 2. The guard trigger guard_profile_role() blocks role changes for non-admins,
+--    and the SQL Editor has no auth session (auth.uid() is null), so you must
+--    temporarily disable that trigger for this one-time promotion:
+--
+--   alter table public.profiles disable trigger trg_guard_profile_role;
 --
 --   update public.profiles
 --   set role = 'super_admin'
 --   where id = (select id from auth.users where email = 'admin@umkmpanjalu.web.id');
+--
+--   alter table public.profiles enable trigger trg_guard_profile_role;
 --
 -- There is intentionally no self-service path to become an admin.
 -- =============================================================================
